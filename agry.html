@@ -600,6 +600,7 @@ footer{background:var(--deep);padding:56px 6% 26px;}
   <a href="#courses" onclick="closeMenu()">Programs</a>
   <a href="#heritage-sec" onclick="closeMenu()">Heritage</a>
   <a href="#placements" onclick="closeMenu()">Placements</a>
+  <a href="#gallery" onclick="closeMenu()">Campus</a>
   <a href="#contact" onclick="closeMenu()">Enroll Now</a>
 </div>
 
@@ -783,7 +784,7 @@ footer{background:var(--deep);padding:56px 6% 26px;}
       <div class="course-tags"><span class="c-tag">Drip Irrigation</span><span class="c-tag">Drone Tech</span><span class="c-tag">Farm Machinery</span><span class="c-tag">Precision Agri</span></div>
     </div>
     <div class="course-card reveal">
-      <span class="course-icon">🌑️</span>
+      <span class="course-icon">🌲</span>
       <div class="course-type">B.Sc. Forestry</div>
       <div class="course-name">Forestry & Environment</div>
       <div class="course-desc">From agroforestry and silviculture to wild-life conservation and carbon sequestration — become a steward of Tamil Nadu's forests and green corridors.</div>
@@ -1060,9 +1061,15 @@ footer{background:var(--deep);padding:56px 6% 26px;}
 
 <script>
 /* PRELOADER */
-window.addEventListener('load',()=>{
-  setTimeout(()=>document.getElementById('preloader').classList.add('hide'),2200);
-});
+function hidePreloader(){
+  const pre=document.getElementById('preloader');
+  if(pre) setTimeout(()=>pre.classList.add('hide'),1200);
+}
+if(document.readyState==='complete'){
+  hidePreloader();
+}else{
+  window.addEventListener('load',hidePreloader);
+}
 
 /* SCROLL PROGRESS */
 const prog=document.getElementById('progress');
@@ -1153,7 +1160,9 @@ function submitForm(){
 /* SMOOTH SCROLL */
 document.querySelectorAll('a[href^="#"]').forEach(a=>{
   a.addEventListener('click',function(e){
-    const t=document.querySelector(this.getAttribute('href'));
+    const href=this.getAttribute('href');
+    if(!href||href==='#'){e.preventDefault();return;}
+    const t=document.querySelector(href);
     if(t){e.preventDefault();window.scrollTo({top:t.offsetTop-68,behavior:'smooth'});}
   });
 });
